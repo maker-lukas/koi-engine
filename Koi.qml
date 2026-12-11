@@ -4,13 +4,16 @@ Item {
     id: koi
 
     property int segments: 12
-    property real segLen: 18
-    property real maxRadius: 12
+    property real scale: 1.3
+    property real segLen: 18 * scale
+    property real maxRadius: 12 * scale
     readonly property var widthProfile:
         [0.55, 0.85, 1.0, 1.0, 0.92, 0.8, 0.65, 0.5, 0.4, 0.3, 0.22, 0.15]
 
     property real speed: 100
     property real yawAmount: 0
+    property real margin: 100
+    property real topMargin: margin
 
     property real strouhal: 0.3
     property real waveScale: 1.0
@@ -50,11 +53,12 @@ Item {
 
         let turn = Math.sin(time * 0.7) * 0.8 + Math.sin(time * 1.9 + 2.0) * 0.4
 
-        const m = 150
+        const m = margin
+        const mt = topMargin
         let ax = 0, ay = 0
         if (hx < m) ax += (m - hx) / m
         if (hx > width - m) ax -= (hx - (width - m)) / m
-        if (hy < m) ay += (m - hy) / m
+        if (hy < mt) ay += (mt - hy) / mt
         if (hy > height - m) ay -= (hy - (height - m)) / m
         if (ax !== 0 || ay !== 0) {
             const want = Math.atan2(ay, ax)
@@ -79,7 +83,7 @@ Item {
             s[i] = { x: s[i - 1].x + dx / len * segLen,
                      y: s[i - 1].y + dy / len * segLen }
         }
-        spine = s
+        spine = s.slice()   // new array -> emits spineChanged for bindings
         canvas.requestPaint()
     }
 
