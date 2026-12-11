@@ -48,21 +48,25 @@ ShellRoot {
             View3D {
                 id: view
                 anchors.fill: parent
-                environment: SceneEnvironment { backgroundMode: SceneEnvironment.Transparent }
-
+                environment: SceneEnvironment {
+                    backgroundMode: SceneEnvironment.Transparent
+                    antialiasingMode: SceneEnvironment.MSAA
+                    antialiasingQuality: SceneEnvironment.VeryHigh
+                }
                 PerspectiveCamera {
-                    position: Qt.vector3d(0, 773, 207)      // high up, slightly south
-                    eulerRotation.x: -75                    // almost top-down; lower = more side view
+                    id: cam
+                    position: Qt.vector3d(0, 773, 207)
+                    eulerRotation.x: -75
                 }
                 DirectionalLight { eulerRotation.x: -50 }
 
-                readonly property real unitsPerPx: 924 / height     // rough pixel -> 3D units
+                readonly property real unitsPerPx: 924 / height
 
                 Koi3D {
-                    spine: koi.spine
-                    area: Qt.size(root.width, root.height)
-                    unitsPerPx: view.unitsPerPx
-                    segLen: koi.segLen
+                    spine: koi.pose
+                    camera: cam
+                    viewSize: Qt.size(view.width, view.height)
+                    bodyLen: koi.bodyLen
                 }
             }
 
@@ -71,7 +75,7 @@ ShellRoot {
                 anchors.fill: parent
                 margin: 100
                 topMargin: margin + 30
-                visible: false
+                visible: true
             }
 
             FrameAnimation {
