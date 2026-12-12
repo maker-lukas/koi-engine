@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick3D
+import QtQuick3D.Helpers
 import Quickshell
 import Quickshell.Wayland
 
@@ -28,25 +29,14 @@ ShellRoot {
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
             WlrLayershell.namespace: "koi"
 
-            ShaderEffect {
-                id: effect
+            Rectangle {
                 anchors.fill: parent
-
-                property color color: "#0b1f2a"
-
-                property real time: 0
-                property vector2d resolution: Qt.vector2d(width, height)
-
-                FrameAnimation {
-                    running: true
-                    onTriggered: effect.time += frameTime
-                }
-
-                fragmentShader: Qt.resolvedUrl("shaders/pond.frag.qsb")
+                color: "#0e4a66"
             }
 
             View3D {
                 id: view
+
                 anchors.fill: parent
                 environment: SceneEnvironment {
                     backgroundMode: SceneEnvironment.Transparent
@@ -62,7 +52,142 @@ ShellRoot {
 
                 readonly property real unitsPerPx: 924 / height
 
+                Model {
+                    y: -160
+                    eulerRotation.x: -90
+                    geometry: GridGeometry {
+                        horizontalLines: 41
+                        verticalLines: 41
+                        horizontalStep: 100
+                        verticalStep: 100
+                    }
+                    materials: [
+                        DefaultMaterial {
+                            lighting: DefaultMaterial.NoLighting
+                            diffuseColor: "#1e6f8d"
+                        }
+                    ]
+                }
+
+                ToonMaterial {
+                    id: lilyPadMaterial
+
+                    base: "#5c8f3f"
+                    shadow: "#24421d"
+                    ambient: "#0a1414"
+
+                    useBaseColorMap: true
+                    baseColorSource: "lily/maps/textureData.jpg"
+                    textureDetail: 0.7
+
+                    vein: "#2d4a1e"
+                    veinCount: 11
+                    veinRadius: 0.45
+                    veinStrength: 0.4
+                    veinWidth: 0.055
+
+                    rim: "#b9e39a"
+                    rimPower: 3.0
+                    rimStrength: 0.12
+
+                    lineStrength: 0.75
+                    linePower: 3.5
+                }
+
+                DefaultMaterial {
+                    id: lilyOutlineMaterial
+                    lighting: DefaultMaterial.NoLighting
+                    diffuseColor: "#1b3a17"
+                    cullMode: Material.NoCulling
+                }
+
+                // Upper-left cluster
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_004_mesh.mesh"
+                    position: Qt.vector3d(-642.7, 120, -259.1)
+                    padScale: 158
+                    yaw: 15
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_003_mesh.mesh"
+                    position: Qt.vector3d(-542.3, 120, -325.2)
+                    padScale: 90
+                    yaw: 125
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_004_mesh.mesh"
+                    position: Qt.vector3d(-638.2, 120, -101.7)
+                    padScale: 80
+                    yaw: 250
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                // Upper-right cluster
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_003_mesh.mesh"
+                    position: Qt.vector3d(642.7, 120, -259.1)
+                    padScale: 148
+                    yaw: 75
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_004_mesh.mesh"
+                    position: Qt.vector3d(665.0, 120, -118.3)
+                    padScale: 90
+                    yaw: 200
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                // Lower-left cluster
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_004_mesh.mesh"
+                    position: Qt.vector3d(-525.5, 120, 270.1)
+                    padScale: 148
+                    yaw: 110
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_003_mesh.mesh"
+                    position: Qt.vector3d(-426.8, 120, 342.0)
+                    padScale: 88
+                    yaw: 235
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_004_mesh.mesh"
+                    position: Qt.vector3d(-618.6, 120, 160.1)
+                    padScale: 80
+                    yaw: 20
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                // Lower-right cluster
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_003_mesh.mesh"
+                    position: Qt.vector3d(525.5, 120, 270.1)
+                    padScale: 152
+                    yaw: 160
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+                LilyPad {
+                    mesh: "lily/meshes/mesh_0_004_mesh.mesh"
+                    position: Qt.vector3d(623.8, 120, 166.9)
+                    padScale: 85
+                    yaw: 290
+                    padMaterial: lilyPadMaterial
+                    outlineMaterial: lilyOutlineMaterial
+                }
+
                 Koi3D {
+                    id: koi3d
                     spine: koi.pose
                     camera: cam
                     viewSize: Qt.size(view.width, view.height)

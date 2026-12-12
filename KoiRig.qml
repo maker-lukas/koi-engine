@@ -6,29 +6,50 @@ Node {
     objectName: "Root"
 
     property var joints: [bone, bone_001, bone_002, bone_003, bone_004, bone_005, bone_006, bone_007, bone_008, bone_009, bone_010, bone_011]
+    property bool showOutline: true
 
     // Resources
     ToonMaterial {
         id: red_material
         objectName: "red"
         base: "#e70a25"
+        shadow: "#9a001c"
+        ambient: "#0a1414"
+        rim: "#d6ecff"
+        rimPower: 3.0
+        rimStrength: 0.12
     }
     ToonMaterial {
         id: white_material
         objectName: "White"
         base: "#ffffff"
-        shadow: "#c9d3ef"
+        shadow: "#b8c8e6"
+        ambient: "#0a1414"
+        rim: "#d6ecff"
+        rimPower: 3.0
+        rimStrength: 0.12
     }
     ToonMaterial {
         id: eyes_material
         objectName: "Eyes"
         base: "#424242"
-        shadow: "#424242"
+        shadow: "#2b2b2b"
+        ambient: "#0a1414"
     }
     ToonMaterial {
         id: silver_material
         objectName: "Silver"
         base: "#fcffdd"
+        ambient: "#0a1414"
+        rim: "#d6ecff"
+        rimPower: 3.0
+        rimStrength: 0.12
+    }
+    OutlineMaterial {
+        id: outline_material
+        objectName: "Outline"
+        outlineWidth: 0.06
+        outlineColor: "#160707"
     }
     Skin {
         id: skin
@@ -66,6 +87,19 @@ Node {
     Node {
         id: armature
         objectName: "Armature"
+        Model {
+            id: koi_outline
+            objectName: "KoiOutline"
+            source: "meshes/koi_002_mesh.mesh"
+            skin: skin
+            visible: root.showOutline
+            materials: [
+                outline_material,
+                outline_material,
+                outline_material,
+                outline_material
+            ]
+        }
         Model {
             id: koi_002
             objectName: "Koi.002"
