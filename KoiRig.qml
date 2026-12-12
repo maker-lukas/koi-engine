@@ -8,36 +8,27 @@ Node {
     property var joints: [bone, bone_001, bone_002, bone_003, bone_004, bone_005, bone_006, bone_007, bone_008, bone_009, bone_010, bone_011]
 
     // Resources
-    PrincipledMaterial {
+    ToonMaterial {
         id: red_material
         objectName: "red"
-        baseColor: "#ffe70a25"
-        roughness: 0.690034806728363
-        cullMode: PrincipledMaterial.NoCulling
-        alphaMode: PrincipledMaterial.Opaque
+        base: "#e70a25"
     }
-    PrincipledMaterial {
+    ToonMaterial {
         id: white_material
         objectName: "White"
-        roughness: 0.690034806728363
-        cullMode: PrincipledMaterial.NoCulling
-        alphaMode: PrincipledMaterial.Opaque
+        base: "#ffffff"
+        shadow: "#c9d3ef"
     }
-    PrincipledMaterial {
+    ToonMaterial {
         id: eyes_material
         objectName: "Eyes"
-        baseColor: "#ff424242"
-        roughness: 0.690034806728363
-        cullMode: PrincipledMaterial.NoCulling
-        alphaMode: PrincipledMaterial.Opaque
+        base: "#424242"
+        shadow: "#424242"
     }
-    PrincipledMaterial {
+    ToonMaterial {
         id: silver_material
         objectName: "Silver"
-        baseColor: "#fffcffdd"
-        roughness: 0.690034806728363
-        cullMode: PrincipledMaterial.NoCulling
-        alphaMode: PrincipledMaterial.Opaque
+        base: "#fcffdd"
     }
     Skin {
         id: skin

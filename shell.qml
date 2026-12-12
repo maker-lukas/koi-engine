@@ -75,7 +75,7 @@ ShellRoot {
                 anchors.fill: parent
                 margin: 100
                 topMargin: margin + 30
-                visible: true
+                visible: false
             }
 
             FrameAnimation {
